@@ -7,8 +7,8 @@ VAR
   n, r: INTEGER;
 
 BEGIN
-  resp := 'S';
-  WHILE ((resp = 'S') OR (resp = 's')) DO
+  resp := "S";
+  WHILE ((resp = "S") OR (resp = "s")) DO
     Out.String("Entre um valor numerico: ");
     In.Int(n);
 

@@ -8,9 +8,9 @@ VAR
   pausa: CHAR;
 
 BEGIN
-  Out.String("--- Conversao de Inteiro para Real ---"); Out.Ln;
+  Out.String("--- Conversao de Inteiro para Real ---");
   Out.Ln;
-
+  Out.Ln;
   Out.String("Informe um numero inteiro: ");
   In.Int(intVal);
   Out.Ln;

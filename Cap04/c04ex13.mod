@@ -7,8 +7,8 @@ VAR
   pausa: CHAR;
 
 BEGIN
-  Out.String("--- Contagem de 1 a 10 com INC de 2 em 2 ---"); Out.Ln;
-  Out.Ln;
+  Out.String("- Contagem de 1 a 10 com INC de 2 em 2 -");
+  Out.Ln; Out.Ln;
 
   contador := 1;
 

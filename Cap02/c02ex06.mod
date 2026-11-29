@@ -9,7 +9,7 @@ VAR
 BEGIN
   (*
     Programa exemplo para operacoes de duas entradas
-    com calculo de adcao e apresentacao do resultado. 
+    com calculo de adicao e apresentacao do resultado. 
   *)
 
   (* Exibe o titulo do programa *)

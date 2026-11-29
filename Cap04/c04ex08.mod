@@ -8,11 +8,11 @@ VAR
   pausa: CHAR;
 
 BEGIN
-  i := 1;
   parar := FALSE;
 
+  i := 1;
   WHILE (i <= 10) & (~parar) DO
-    IF i = 6 THEN
+    IF (i = 6) THEN
       parar := TRUE
     ELSE
       Out.Int(i, 3);

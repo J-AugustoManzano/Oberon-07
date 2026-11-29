@@ -8,7 +8,8 @@ VAR
   pausa: CHAR;
 
 BEGIN
-  Out.String("--- Conversao de Real para Inteiro ---"); Out.Ln;
+  Out.String("--- Conversao de Real para Inteiro ---");
+  Out.Ln;
   Out.Ln;
 
   Out.String("Informe um numero real: ");
@@ -18,7 +19,7 @@ BEGIN
   IF (realVal >= 0.0) THEN
     intVal := FLOOR(realVal)
   ELSE
-    intVal := FLOOR(realVal) + 1
+    intVal := -FLOOR(-realVal)
   END;
 
   Out.String("O numero informado foi: "); 

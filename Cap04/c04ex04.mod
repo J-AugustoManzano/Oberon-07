@@ -23,7 +23,7 @@ BEGIN
     In.Char(resp);
     Out.Ln
 
-  UNTIL (resp # 'S') & (resp # 's');
+  UNTIL (resp # "S") & (resp # "s");
   REPEAT In.Char(resp) UNTIL (resp = 0AX);
 
   Out.Ln;

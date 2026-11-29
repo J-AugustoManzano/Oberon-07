@@ -19,14 +19,14 @@ BEGIN
   Out.String("==> ");
   In.Char(transp);
   Out.Ln();
-  IF (transp >= 'a') & (transp <= 'z') THEN
-    transpMaiusc := CHR(ORD(transp) - (ORD('a') - ORD('A')))
+  IF (transp >= "a") & (transp <= "z") THEN
+    transpMaiusc := CHR(ORD(transp) - (ORD("a") - ORD("A")))
   ELSE
     transpMaiusc := transp
   END;
   REPEAT In.Char(transp) UNTIL (transp = 0AX);
 
-  IF (transpMaiusc = 'M') OR (transpMaiusc = 'S') THEN
+  IF (transpMaiusc = "M") OR (transpMaiusc = "S") THEN
     Out.String("Transporte valido.")
   ELSE
     Out.String("Transporte invalido.")
