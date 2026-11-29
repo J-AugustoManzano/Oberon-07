@@ -12,7 +12,8 @@ BEGIN
   Out.String("--- Teste de POO Oberon-07 ---"); Out.Ln;
   Out.Ln;
 
-  Out.String("Definindo nome do aluno ..: Joao Silva"); Out.Ln;
+  Out.String("Definindo nome do aluno ..: Joao Silva");
+  Out.Ln;
   Escola.PoeNome(aluno, "Joao Silva");
   Out.String("Definindo media do aluno .: 85.5"); Out.Ln;
   Escola.PoeMedia(aluno, 85.5);

@@ -3,13 +3,13 @@ MODULE c05ex03;
 IMPORT In, Out;
 
 TYPE
-  bimestre = ARRAY 4 OF REAL;
+  Bimestre = ARRAY 4 OF REAL;
 
   Aluno = RECORD
     nome: ARRAY 30 OF CHAR;
     turma: CHAR;
     sala: INTEGER;
-    notas: bimestre
+    notas: Bimestre
   END;
 
 VAR

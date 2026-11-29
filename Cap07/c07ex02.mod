@@ -8,10 +8,10 @@ TYPE
     idade: INTEGER;
     seguinte: POINTER TO Pessoa
   END;
-
+  PessoaPtr = POINTER TO Pessoa;
 VAR
-  p1, p2, p3: POINTER TO Pessoa;
-  atual: POINTER TO Pessoa;
+  p1, p2, p3: PessoaPtr;
+  atual: PessoaPtr;
   pausa: CHAR;
 
 PROCEDURE Hex
@@ -30,14 +30,14 @@ BEGIN
   numDigitos := 0;
 
   IF (nr = 0) THEN
-    tmpCarac[pos] := '0'; DEC(pos); INC(numDigitos);
+    tmpCarac[pos] := "0"; DEC(pos); INC(numDigitos);
   ELSE
     WHILE (nr > 0) DO
       digito := nr MOD 16;
       IF (digito < 10) THEN
-        tmpCarac[pos] := CHR(ORD('0') + digito);
+        tmpCarac[pos] := CHR(ORD("0") + digito);
       ELSE
-        tmpCarac[pos] := CHR(ORD('A') + digito - 10);
+        tmpCarac[pos] := CHR(ORD("A") + digito - 10);
       END;
       nr := nr DIV 16;
       DEC(pos);
@@ -48,7 +48,7 @@ BEGIN
   i := 0;
 
   WHILE (numDigitos < larg) & (i < LEN(txtHex) - 1) DO
-    txtHex[i] := '0'; INC(i);
+    txtHex[i] := "0"; INC(i);
     INC(numDigitos);
   END;
 
@@ -62,7 +62,7 @@ BEGIN
   txtHex[i] := 0X;
 END Hex;
 
-PROCEDURE PrintPointer(p: POINTER TO Pessoa);
+PROCEDURE PrintPointer(p: PessoaPtr);
 VAR
   endereco: INTEGER;
   textoEnderecoHex: ARRAY 9 OF CHAR;

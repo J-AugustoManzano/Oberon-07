@@ -7,9 +7,9 @@ TYPE
     nome: ARRAY 55 OF CHAR;
     idade: INTEGER
   END;
-
+  PessoaPtr = POINTER TO TipoPessoa;
 VAR
-  pessoa: POINTER TO TipoPessoa;
+  pessoa: PessoaPtr;
   pausa: CHAR;
 
 PROCEDURE Hex
@@ -28,14 +28,14 @@ BEGIN
   numDigitos := 0;
 
   IF (nr = 0) THEN
-    tmpCarac[pos] := '0'; DEC(pos); INC(numDigitos);
+    tmpCarac[pos] := "0"; DEC(pos); INC(numDigitos);
   ELSE
     WHILE (nr > 0) DO
       digito := nr MOD 16;
       IF (digito < 10) THEN
-        tmpCarac[pos] := CHR(ORD('0') + digito);
+        tmpCarac[pos] := CHR(ORD("0") + digito);
       ELSE
-        tmpCarac[pos] := CHR(ORD('A') + digito - 10);
+        tmpCarac[pos] := CHR(ORD("A") + digito - 10);
       END;
       nr := nr DIV 16;
       DEC(pos);
@@ -46,7 +46,7 @@ BEGIN
   i := 0;
 
   WHILE (numDigitos < larg) & (i < LEN(txtHex) - 1) DO
-    txtHex[i] := '0'; INC(i);
+    txtHex[i] := "0"; INC(i);
     INC(numDigitos);
   END;
 
@@ -60,7 +60,7 @@ BEGIN
   txtHex[i] := 0X;
 END Hex;
 
-PROCEDURE ExibePonteiro(ponteiro: POINTER TO TipoPessoa);
+PROCEDURE ExibePonteiro(ponteiro: PessoaPtr);
 VAR
   endMemoria: INTEGER;
   textoEnderecoHex: ARRAY 9 OF CHAR;

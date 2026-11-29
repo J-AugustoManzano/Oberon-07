@@ -9,17 +9,17 @@ TYPE
   END;
 
 VAR
-  nomes: POINTER TO ARRAY OF NomePtr;
+  nomes: ARRAY 100 OF NomePtr;
   entrada: ARRAY 80 OF CHAR;
   n, i, j: INTEGER;
   pausa: CHAR;
 
 BEGIN
-  Out.String("Entre a quantidade de elementos da matriz: "); 
+  Out.String("Entre a quantidade de nomes (ate 100): "); 
   In.Int(n); 
   Out.Ln;
 
-  NEW(nomes, n);
+  IF (n > LEN(nomes)) THEN n := LEN(nomes) END;
 
   FOR i := 0 TO n - 1 DO
     Out.String("Entre o nome ");

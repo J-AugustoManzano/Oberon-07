@@ -19,7 +19,7 @@ VAR
 BEGIN
   valor := 0;
   FOR ind := 0 TO tamanho - 1 DO
-    valor := valor * 10 + (ORD(texto[pos + ind]) - ORD('0'));
+    valor := valor * 10 + (ORD(texto[pos + ind]) - ORD("0"));
   END;
   RETURN valor
 END ConvertInteiro;
@@ -30,8 +30,8 @@ BEGIN
   i := 0;
   REPEAT
     In.Char(caractere);
-IF (caractere # 0DX) & 
-   (caractere # 0AX) & (i < LEN(dataTexto) - 1) THEN
+    IF (caractere # 0DX) & 
+       (caractere # 0AX) & (i < LEN(dataTexto) - 1) THEN
       dataTexto[i] := caractere;
       INC(i);
     END;

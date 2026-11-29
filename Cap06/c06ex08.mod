@@ -14,7 +14,7 @@ BEGIN
     resp := 1
   ELSE
     resp := n * Fatorial(n - 1)
-  END;
+  END
   RETURN resp
 END Fatorial;
 

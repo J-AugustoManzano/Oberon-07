@@ -3,34 +3,34 @@ MODULE c06ex03;
 IMPORT In, Out;
 
 VAR
-  A, B: INTEGER;
+  a, b: INTEGER;
   pausa: CHAR;
 
 PROCEDURE Troca;
 VAR
-  X: INTEGER;
+  x: INTEGER;
 BEGIN
-  X := A;
-  A := B;
-  B := X;
+  x := a;
+  a := b;
+  b := x;
 END Troca;
 
 BEGIN
   Out.String("Entre um valor para a variavel <A>: ");
-  In.Int(A);
+  In.Int(a);
 
   Out.String("Entre um valor para a variavel <B>: ");
-  In.Int(B);
+  In.Int(b);
 
   Troca;
 
   Out.Ln;
   Out.String("Variavel <A> com valor ");
-  Out.Int(A, 0); 
+  Out.Int(a, 0); 
   
   Out.Ln;
   Out.String("Variavel <B> com valor ");
-  Out.Int(B, 0); 
+  Out.Int(b, 0); 
   Out.Ln;
 
   Out.Ln;

@@ -31,7 +31,7 @@ BEGIN
   FOR i := 0 TO 7 DO
     Out.Int(i + 1, 5);
     FOR j := 0 TO 3 DO
-      Out.Char(' ');
+      Out.Char(" ");
       Out.Fixed(notas[i][j], 5, 1)
     END;
     Out.Ln;

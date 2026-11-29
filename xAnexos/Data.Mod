@@ -83,23 +83,23 @@ PROCEDURE MostraData*(VAR d: Data);
 BEGIN
   IF (d.dataOk) THEN
     IF (d.dia < 10) THEN
-      Out.Char('0');
+      Out.Char("0");
     END;
     Out.Int(d.dia, 0); 
-    Out.Char('/');
+    Out.Char("/");
 
     IF (d.mes < 10) THEN
-      Out.Char('0');
+      Out.Char("0");
     END;
     Out.Int(d.mes, 0); 
-    Out.Char('/');
+    Out.Char("/");
 
     IF (d.ano < 10) THEN
       Out.String("000");
     ELSIF (d.ano < 100) THEN
       Out.String("00");
     ELSIF (d.ano < 1000) THEN
-      Out.Char('0');
+      Out.Char("0");
     END;
     Out.Int(d.ano, 0);
     Out.Ln;

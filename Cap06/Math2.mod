@@ -7,54 +7,15 @@ CONST
 (* Converte REAL para INTEGER (truncamento) *)
 PROCEDURE int*(x: REAL): INTEGER;
 VAR
-  i: INTEGER;
-  r: REAL;
+  resp: INTEGER;
 BEGIN
-  i := 0;
-  r := 0.0;
   IF (x >= 0.0) THEN
-    WHILE (r + 1.0 <= x) DO
-      i := i + 1;
-      r := r + 1.0
-    END
+    resp := FLOOR(x)
   ELSE
-    WHILE (r - 1.0 >= x) DO
-      i := i - 1;
-      r := r - 1.0
-    END
+    resp := -FLOOR(-x)
   END;
-  RETURN i
+  RETURN resp
 END int;
-
-(* Verifica se x > n *)
-PROCEDURE greaterThanInt(x: REAL; n: INTEGER): BOOLEAN;
-VAR
-  r: REAL;
-  i: INTEGER;
-BEGIN
-  r := 0.0;
-  IF (n >= 0) THEN
-    FOR i := 1 TO n DO r := r + 1.0 END
-  ELSE
-    FOR i := n TO -1 BY 1 DO r := r - 1.0 END
-  END;
-  RETURN (x > r)
-END greaterThanInt;
-
-(* Verifica se x < n *)
-PROCEDURE lessThanInt(x: REAL; n: INTEGER): BOOLEAN;
-VAR
-  r: REAL;
-  i: INTEGER;
-BEGIN
-  r := 0.0;
-  IF (n >= 0) THEN
-    FOR i := 1 TO n DO r := r + 1.0 END
-  ELSE
-    FOR i := n TO -1 BY 1 DO r := r - 1.0 END
-  END;
-  RETURN (x < r)
-END lessThanInt;
 
 (* Função para valor absoluto *)
 PROCEDURE abs*(x: INTEGER): INTEGER;
@@ -72,29 +33,19 @@ END abs;
 (* Arredondamento para cima *)
 PROCEDURE ceil*(x: REAL): INTEGER;
 VAR
-  resp, n: INTEGER;
+  resp: INTEGER;
 BEGIN
-  n := int(x);
-  IF (greaterThanInt(x, n)) THEN
-    resp := n + 1
-  ELSE
-    resp := n
+  resp := FLOOR(x);
+  IF (x > FLT(resp)) THEN
+    resp := resp + 1
   END;
   RETURN resp
 END ceil;
 
 (* Arredondamento para baixo *)
 PROCEDURE floor*(x: REAL): INTEGER;
-VAR
-  resp, n: INTEGER;
 BEGIN
-  n := int(x);
-  IF (lessThanInt(x, n)) THEN
-    resp := n - 1
-  ELSE
-    resp := n
-  END;
-  RETURN resp
+  RETURN FLOOR(x)
 END floor;
 
 (* Fibonacci com recursão de cauda *)
